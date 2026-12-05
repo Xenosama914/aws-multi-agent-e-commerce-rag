@@ -49,7 +49,7 @@ flowchart TD
 - **AgentCore Runtime, Memory & Gateway (`agent_orchestrator.py` & `agentcore_cli.py`)**:
   - Packages runtime modules (`CodeZip`, Python 3.12, `linux/arm64`) via the `@aws/agentcore` CLI, exposes the `BedrockAgentCoreApp` HTTP contract (`run_serve`), provisions `summaryMemoryStrategy` (`SessionSummary`, 7-day retention), and supports registering Lambda MCP tools (`orders-api`, `policy-api`, `customers-api`) on an AgentCore Gateway.
 - **Full Observability**:
-  - Configures CloudWatch Logs (`INFO`) and AWS X-Ray tracing (`100%` sampling), mapping orchestrator tool calls into an X-Ray Service Map (`final_project/trace_map.png`).
+  - Configures CloudWatch Logs (`INFO`) and AWS X-Ray tracing (`100%` sampling), mapping orchestrator tool calls into an X-Ray Service Map.
 - **Lazy CloudFormation Resolution (`config.py`)**:
   - Uses PEP 562 `__getattr__` lazy resolution and caching so importing `config` makes zero AWS API calls until a CloudFormation-backed constant is accessed.
 
@@ -66,13 +66,7 @@ flowchart TD
     ├── agentcore_cli.py                 # Wrapper around @aws/agentcore CLI for runtime staging & CodeZip deploy
     ├── bedrock_kb_retrieval.py          # Bedrock Agent Runtime retrieve() wrapper & formatter
     ├── config.py                        # Lazy CloudFormation export & env configuration loader
-    ├── env.txt                          # Environment variable template (anonymized)
-    ├── Knowledge Bases (KB).png         # Bedrock Knowledge Bases setup
-    ├── novamart-returns-policy-kb.png   # Returns KB verification
-    ├── novamart-shipping-policy-kb.png  # Shipping KB verification
-    ├── novamart-warranty-policy-kb.png  # Warranty KB verification
-    ├── test_agent_all*.png              # End-to-end multi-agent test runs
-    └── trace_map.png                    # AWS X-Ray distributed trace map
+    └── env.txt                          # Environment variable template (anonymized)
 ```
 
 ---
@@ -103,11 +97,3 @@ python final_project/agent_orchestrator.py invoke "What is the return policy for
 # Run the HTTP server entrypoint (used inside AgentCore Runtime)
 python final_project/agent_orchestrator.py serve
 ```
-
----
-
-## Verification & Traces
-
-- **X-Ray Service Map**: `final_project/trace_map.png`
-- **Knowledge Bases**: `final_project/Knowledge Bases (KB).png`, `final_project/novamart-returns-policy-kb.png`, `final_project/novamart-shipping-policy-kb.png`, `final_project/novamart-warranty-policy-kb.png`
-- **End-to-End Test Outputs**: `final_project/test_agent_all.png`, `final_project/test_agent_all_1.png`, `final_project/test_agent_all_2.png`, `final_project/test_agent_all_3.png`
